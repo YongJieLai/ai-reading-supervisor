@@ -1,0 +1,10 @@
+wc -l paper.txt
+grep -c "推理" paper.txt
+head -6 paper.txt
+grep -n "延迟" paper.txt
+grep -n "隐私" paper.txt
+sed -n '33,36p' paper.txt
+grep -n -C 1 "失效" paper.txt
+tail -5 paper.txt
+python3 -c "print(open('paper.txt').read()[:400])"
+less paper.txt
