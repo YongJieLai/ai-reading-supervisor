@@ -148,7 +148,9 @@ def token_refers_target(tok, target_name):
 
 
 def mentions_target(s, target_name):
-    return re.search(r"(?<![A-Za-z0-9_.\-/])" + re.escape(target_name) + r"(?![A-Za-z0-9_.\-])", s) is not None
+    # 负向后顾只排除"文件名字符"（字母/数字/_/./-），不排除路径分隔符 /，
+    # 这样绝对路径 /workspace/example/paper.txt 也能正确匹配 paper.txt
+    return re.search(r"(?<![A-Za-z0-9_.\-])" + re.escape(target_name) + r"(?![A-Za-z0-9_.\-])", s) is not None
 
 
 def extract_cmd_name(tokens):

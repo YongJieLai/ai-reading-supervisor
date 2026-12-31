@@ -115,6 +115,19 @@ class TestParsing(unittest.TestCase):
         pc = parse(": 1700000000:0;cat paper.txt")
         self.assertEqual(pc.method, "cat")
 
+    def test_absolute_path(self):
+        pc = parse("cat /workspace/example/paper.txt")
+        self.assertEqual(pc.method, "cat")
+        self.assertEqual(pc.ranges, [(1, L)])
+
+    def test_absolute_path_grep(self):
+        pc = parse("grep -n foo /workspace/example/paper.txt")
+        self.assertEqual(pc.ranges, [(2, 2), (7, 7)])
+
+    def test_relative_path(self):
+        pc = parse("head -5 ./paper.txt")
+        self.assertEqual(pc.ranges, [(1, 5)])
+
 
 class TestCoverage(unittest.TestCase):
     def test_coverage_stats(self):

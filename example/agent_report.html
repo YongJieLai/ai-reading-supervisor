@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>AI 阅读监督报告 · paper.txt</title>
+<style>
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --fg: #1f2328; --muted: #8b949e;
+  --border: #e1e4e8; --unread-bg: #eef0f3; --unread-fg: #9aa1a9;
+  --r1: #d9f1de; --r2: #b3e3bc; --r3: #8bd49a; --r4: #5ec477;
+  --read-fg: #1a4d2e; --hit: #f59e0b; --py: #7c3aed; --mono-bg: #f0f2f5;
+}
+body.dark {
+  --bg: #0d1117; --card: #161b22; --fg: #e6edf3; --muted: #8b949e;
+  --border: #30363d; --unread-bg: #1c2128; --unread-fg: #6e7681;
+  --r1: #123c24; --r2: #174a2c; --r3: #1e5c37; --r4: #2a7a47;
+  --read-fg: #b8e6c6; --hit: #d29922; --py: #a371f7; --mono-bg: #1c2128;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--fg); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 60px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.card .k { color: var(--muted); font-size: 12px; }
+.card .v { font-size: 26px; font-weight: 700; margin-top: 4px; }
+.card .v small { font-size: 14px; font-weight: 500; }
+.bar-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; }
+.bar-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+.minibar { width: 100%; height: 20px; border-radius: 4px; background: var(--unread-bg); }
+.minibar rect { fill: var(--r3); }
+.legend { font-size: 12px; color: var(--muted); margin-top: 8px; display: flex; gap: 14px; flex-wrap: wrap; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; vertical-align: -2px; margin-right: 4px; }
+.text { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
+.ln { display: flex; gap: 12px; padding: 1px 12px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; }
+.ln .num { width: 44px; flex: none; text-align: right; color: var(--muted); user-select: none; }
+.ln .txt { white-space: pre-wrap; word-break: break-word; }
+.ln.unread { background: var(--unread-bg); color: var(--unread-fg); }
+.ln.read { color: var(--read-fg); }
+.ln.r1 { background: var(--r1); } .ln.r2 { background: var(--r2); }
+.ln.r3 { background: var(--r3); } .ln.r4 { background: var(--r4); }
+.hit-tag, .py-tag { margin-left: 10px; align-self: center; font-size: 11px; padding: 0 6px; border-radius: 4px; color: #fff; white-space: nowrap; }
+.hit-tag { background: var(--hit); } .py-tag { background: var(--py); }
+h2 { font-size: 16px; margin: 26px 0 10px; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 13px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--mono-bg); color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+.muted { color: var(--muted); }
+.v-read { color: #2ea043; } .v-meta { color: var(--muted); } .v-unc { color: var(--hit); }
+body.dark .v-read { color: #3fb950; }
+.top-btn { float: right; background: var(--card); border: 1px solid var(--border); color: var(--fg);
+  border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <button class="top-btn" onclick="document.body.classList.toggle('dark')">深色 / 浅色</button>
+  <h1>AI 阅读监督报告</h1>
+  <div class="sub">目标文件：paper.txt · 共 75 行 · 解析 1 条命令</div>
+
+  <div class="cards">
+    <div class="card"><div class="k">总行数</div><div class="v">75</div></div>
+    <div class="card"><div class="k">已读行数</div><div class="v">75</div></div>
+    <div class="card"><div class="k">覆盖率</div><div class="v">100.0<small>%</small></div></div>
+    <div class="card"><div class="k">已读片段数</div><div class="v">1</div></div>
+    <div class="card"><div class="k">未读行数</div><div class="v">0</div></div>
+  </div>
+
+  <div class="bar-wrap">
+    <div class="bar-label"><span>逐行覆盖（绿色 = 已读，灰 = 未读）</span><span>75/75</span></div>
+    <svg class="minibar" viewBox="0 0 75 20" preserveAspectRatio="none"><rect x="0" y="0" width="1" height="20"/><rect x="1" y="0" width="1" height="20"/><rect x="2" y="0" width="1" height="20"/><rect x="3" y="0" width="1" height="20"/><rect x="4" y="0" width="1" height="20"/><rect x="5" y="0" width="1" height="20"/><rect x="6" y="0" width="1" height="20"/><rect x="7" y="0" width="1" height="20"/><rect x="8" y="0" width="1" height="20"/><rect x="9" y="0" width="1" height="20"/><rect x="10" y="0" width="1" height="20"/><rect x="11" y="0" width="1" height="20"/><rect x="12" y="0" width="1" height="20"/><rect x="13" y="0" width="1" height="20"/><rect x="14" y="0" width="1" height="20"/><rect x="15" y="0" width="1" height="20"/><rect x="16" y="0" width="1" height="20"/><rect x="17" y="0" width="1" height="20"/><rect x="18" y="0" width="1" height="20"/><rect x="19" y="0" width="1" height="20"/><rect x="20" y="0" width="1" height="20"/><rect x="21" y="0" width="1" height="20"/><rect x="22" y="0" width="1" height="20"/><rect x="23" y="0" width="1" height="20"/><rect x="24" y="0" width="1" height="20"/><rect x="25" y="0" width="1" height="20"/><rect x="26" y="0" width="1" height="20"/><rect x="27" y="0" width="1" height="20"/><rect x="28" y="0" width="1" height="20"/><rect x="29" y="0" width="1" height="20"/><rect x="30" y="0" width="1" height="20"/><rect x="31" y="0" width="1" height="20"/><rect x="32" y="0" width="1" height="20"/><rect x="33" y="0" width="1" height="20"/><rect x="34" y="0" width="1" height="20"/><rect x="35" y="0" width="1" height="20"/><rect x="36" y="0" width="1" height="20"/><rect x="37" y="0" width="1" height="20"/><rect x="38" y="0" width="1" height="20"/><rect x="39" y="0" width="1" height="20"/><rect x="40" y="0" width="1" height="20"/><rect x="41" y="0" width="1" height="20"/><rect x="42" y="0" width="1" height="20"/><rect x="43" y="0" width="1" height="20"/><rect x="44" y="0" width="1" height="20"/><rect x="45" y="0" width="1" height="20"/><rect x="46" y="0" width="1" height="20"/><rect x="47" y="0" width="1" height="20"/><rect x="48" y="0" width="1" height="20"/><rect x="49" y="0" width="1" height="20"/><rect x="50" y="0" width="1" height="20"/><rect x="51" y="0" width="1" height="20"/><rect x="52" y="0" width="1" height="20"/><rect x="53" y="0" width="1" height="20"/><rect x="54" y="0" width="1" height="20"/><rect x="55" y="0" width="1" height="20"/><rect x="56" y="0" width="1" height="20"/><rect x="57" y="0" width="1" height="20"/><rect x="58" y="0" width="1" height="20"/><rect x="59" y="0" width="1" height="20"/><rect x="60" y="0" width="1" height="20"/><rect x="61" y="0" width="1" height="20"/><rect x="62" y="0" width="1" height="20"/><rect x="63" y="0" width="1" height="20"/><rect x="64" y="0" width="1" height="20"/><rect x="65" y="0" width="1" height="20"/><rect x="66" y="0" width="1" height="20"/><rect x="67" y="0" width="1" height="20"/><rect x="68" y="0" width="1" height="20"/><rect x="69" y="0" width="1" height="20"/><rect x="70" y="0" width="1" height="20"/><rect x="71" y="0" width="1" height="20"/><rect x="72" y="0" width="1" height="20"/><rect x="73" y="0" width="1" height="20"/><rect x="74" y="0" width="1" height="20"/></svg>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--unread-bg)"></span>未读</span>
+      <span><span class="sw" style="background:var(--r2)"></span>已读（越深 = 读的次数越多）</span>
+      <span><span class="sw" style="background:var(--hit)"></span>关键词命中（grep 扫到的行）</span>
+      <span><span class="sw" style="background:var(--py)"></span>脚本读取</span>
+    </div>
+  </div>
+
+  <h2>正文标注</h2>
+  <div class="text"><div class="ln read r1" title="第 1 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">1</span><span class="txt"># 大语言模型高效推理在医疗场景中的落地：一项失效分析视角的综述</span></div>
+<div class="ln read r1" title="第 2 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">2</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 3 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">3</span><span class="txt">## 摘要</span></div>
+<div class="ln read r1" title="第 4 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">4</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 5 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">5</span><span class="txt">大语言模型（LLM）在医疗场景的落地长期受制于推理延迟与资源开销。</span></div>
+<div class="ln read r1" title="第 6 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">6</span><span class="txt">现有高效推理方法（量化、剪枝、投机解码、KV 缓存压缩）大多在通用基准上验证，</span></div>
+<div class="ln read r1" title="第 7 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">7</span><span class="txt">却很少回答「在医疗这一高可靠、低延迟、强隐私约束的场景下，哪些方法真正可用、哪些会失效」。</span></div>
+<div class="ln read r1" title="第 8 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">8</span><span class="txt">本文从失效分析视角，先系统梳理现有方法在医疗场景中的共同失效模式，</span></div>
+<div class="ln read r1" title="第 9 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">9</span><span class="txt">再据此讨论落地路线。我们主张：医疗场景的推理加速应优先保证事实一致性与可解释性，</span></div>
+<div class="ln read r1" title="第 10 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">10</span><span class="txt">而非单纯追求吞吐量。</span></div>
+<div class="ln read r1" title="第 11 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">11</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 12 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">12</span><span class="txt">## 1. 引言</span></div>
+<div class="ln read r1" title="第 13 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">13</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 14 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">14</span><span class="txt">医疗是 LLM 落地的标杆场景，却也是约束最苛刻的场景。</span></div>
+<div class="ln read r1" title="第 15 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">15</span><span class="txt">一次问诊、一份病历摘要、一次影像报告的生成，都对延迟和可靠性有明确上限。</span></div>
+<div class="ln read r1" title="第 16 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">16</span><span class="txt">然而主流高效推理研究聚焦在 GPU 上的吞吐与显存，</span></div>
+<div class="ln read r1" title="第 17 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">17</span><span class="txt">对医疗场景特有的长上下文、术语密集、结构化输出、隐私合规等约束关注不足。</span></div>
+<div class="ln read r1" title="第 18 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">18</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 19 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">19</span><span class="txt">本文的立场是：在提新方法之前，先回答「现有方法为什么会失效」。</span></div>
+<div class="ln read r1" title="第 20 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">20</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 21 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">21</span><span class="txt">## 2. 现有高效推理方法概览</span></div>
+<div class="ln read r1" title="第 22 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">22</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 23 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">23</span><span class="txt">2.1 量化：将权重与激活压缩到低比特，显著降低显存与访存开销。</span></div>
+<div class="ln read r1" title="第 24 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">24</span><span class="txt">2.2 剪枝：移除冗余神经元或注意力头，降低计算量。</span></div>
+<div class="ln read r1" title="第 25 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">25</span><span class="txt">2.3 投机解码：用小模型草稿、大模型验证，实现无损加速。</span></div>
+<div class="ln read r1" title="第 26 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">26</span><span class="txt">2.4 KV 缓存压缩：压缩历史键值对，缓解长上下文瓶颈。</span></div>
+<div class="ln read r1" title="第 27 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">27</span><span class="txt">2.5 推理时早停与路由：根据样本难度动态分配计算。</span></div>
+<div class="ln read r1" title="第 28 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">28</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 29 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">29</span><span class="txt">这些方法在通用任务上普遍有效，但其有效性是否可迁移到医疗，尚未被充分检验。</span></div>
+<div class="ln read r1" title="第 30 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">30</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 31 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">31</span><span class="txt">## 3. 医疗场景的约束特征</span></div>
+<div class="ln read r1" title="第 32 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">32</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 33 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">33</span><span class="txt">3.1 长上下文：病历与诊疗记录动辄数万 token，KV 缓存压力大。</span></div>
+<div class="ln read r1" title="第 34 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">34</span><span class="txt">3.2 术语密集：大量专业缩写与同义表达，对表示能力要求高。</span></div>
+<div class="ln read r1" title="第 35 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">35</span><span class="txt">3.3 结构化输出：报告、处方、编码等需要严格格式与受控词表。</span></div>
+<div class="ln read r1" title="第 36 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">36</span><span class="txt">3.4 高可靠与可解释：错误可能带来安全风险，输出必须可追溯。</span></div>
+<div class="ln read r1" title="第 37 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">37</span><span class="txt">3.5 隐私合规：数据不能离开受控环境，限制了云上推理与第三方模型。</span></div>
+<div class="ln read r1" title="第 38 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">38</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 39 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">39</span><span class="txt">## 4. 失效分析：现有方法的共同失效场景</span></div>
+<div class="ln read r1" title="第 40 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">40</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 41 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">41</span><span class="txt">4.1 量化在术语密集长文本上的漂移：低比特表示对低频专业词的破坏更明显。</span></div>
+<div class="ln read r1" title="第 42 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">42</span><span class="txt">4.2 剪枝导致的罕见症状漏检：被剪掉的注意力头可能恰好承载稀有医学知识。</span></div>
+<div class="ln read r1" title="第 43 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">43</span><span class="txt">4.3 投机解码的收益坍塌：医疗文本结构性强，草稿模型命中率下降，加速比有限。</span></div>
+<div class="ln read r1" title="第 44 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">44</span><span class="txt">4.4 KV 缓存压缩的上下文丢失：早期信息的压缩可能抹掉关键病史线索。</span></div>
+<div class="ln read r1" title="第 45 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">45</span><span class="txt">4.5 早停与路由的风险：对「看起来简单」的样本过早停止，可能漏掉隐藏风险。</span></div>
+<div class="ln read r1" title="第 46 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">46</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 47 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">47</span><span class="txt">共同失效的根源，是这些方法普遍以「平均损失」为优化目标，</span></div>
+<div class="ln read r1" title="第 48 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">48</span><span class="txt">而医疗场景真正在意的是「最坏情况」与「关键事实不丢失」。</span></div>
+<div class="ln read r1" title="第 49 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">49</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 50 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">50</span><span class="txt">## 5. 面向医疗的高效推理路线</span></div>
+<div class="ln read r1" title="第 51 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">51</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 52 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">52</span><span class="txt">5.1 面向关键片段的保护性压缩：对病史、诊断、过敏史等关键片段不做有损压缩。</span></div>
+<div class="ln read r1" title="第 53 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">53</span><span class="txt">5.2 事实一致性约束的量化：在量化训练中引入医学知识一致性正则。</span></div>
+<div class="ln read r1" title="第 54 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">54</span><span class="txt">5.3 结构化输出专用投机：用受控词表与格式约束提升草稿命中率。</span></div>
+<div class="ln read r1" title="第 55 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">55</span><span class="txt">5.4 可解释的早停判据：基于不确定性而非难度进行动态计算分配。</span></div>
+<div class="ln read r1" title="第 56 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">56</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 57 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">57</span><span class="txt">## 6. 实验</span></div>
+<div class="ln read r1" title="第 58 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">58</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 59 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">59</span><span class="txt">我们在一个医学问答与病历摘要混合基准上，评估了量化、剪枝、投机解码三类方法。</span></div>
+<div class="ln read r1" title="第 60 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">60</span><span class="txt">结果表明：通用加速指标与医疗关键指标（事实一致率、关键实体召回）并不总是一致。</span></div>
+<div class="ln read r1" title="第 61 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">61</span><span class="txt">部分方法在吞吐提升的同时，关键实体召回显著下降，印证了失效分析的必要性。</span></div>
+<div class="ln read r1" title="第 62 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">62</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 63 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">63</span><span class="txt">## 7. 结论与展望</span></div>
+<div class="ln read r1" title="第 64 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">64</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 65 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">65</span><span class="txt">医疗场景的 LLM 高效推理，不能简单照搬通用优化范式。</span></div>
+<div class="ln read r1" title="第 66 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">66</span><span class="txt">失效分析优先，是提新方法之前必要的一步。</span></div>
+<div class="ln read r1" title="第 67 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">67</span><span class="txt">未来的工作应围绕「关键信息保护」「事实一致性约束」「最坏情况优化」展开。</span></div>
+<div class="ln read r1" title="第 68 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">68</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 69 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">69</span><span class="txt">## 参考文献</span></div>
+<div class="ln read r1" title="第 70 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">70</span><span class="txt">&nbsp;</span></div>
+<div class="ln read r1" title="第 71 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">71</span><span class="txt">[1] 量化感知训练综述.</span></div>
+<div class="ln read r1" title="第 72 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">72</span><span class="txt">[2] 结构化剪枝与知识保持.</span></div>
+<div class="ln read r1" title="第 73 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">73</span><span class="txt">[3] 投机解码的加速边界.</span></div>
+<div class="ln read r1" title="第 74 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">74</span><span class="txt">[4] KV 缓存压缩与长上下文.</span></div>
+<div class="ln read r1" title="第 75 行 · 被读取 1 次（首次来自命令 #1）"><span class="num">75</span><span class="txt">[5] 医疗大模型的事实一致性与可解释性.</span></div></div>
+
+  <h2>已读片段清单（1 段）</h2>
+  <table><thead><tr><th>行号区间</th><th>行数</th><th>来源命令</th></tr></thead><tbody><tr><td>1–75</td><td>75</td><td>#1</td></tr></tbody></table>
+
+  <h2>命令明细</h2>
+  <table><thead><tr><th>#</th><th>命令</th><th>判定</th><th>覆盖行</th><th>说明</th></tr></thead><tbody><tr><td>1</td><td class='mono'>cat /workspace/example/paper.txt</td><td><span class="v-read">读 75 行</span></td><td>1–75</td><td class='muted'></td></tr></tbody></table>
+
+  <p class="muted" style="margin-top:18px;font-size:12px;">
+    说明：本报告统计的是「某一行内容是否进入过命令的可见输出」，是阅读的物理接触代理指标，
+    不代表语义理解。标注为「范围不确定」的命令（交互式分页、python 脚本等）需要人工复核。
+    共 0 条命令只碰元数据（wc/grep -c 等）、0 条命令范围不确定。
+  </p>
+</div>
+</body>
+</html>
